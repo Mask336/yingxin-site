@@ -1,0 +1,1 @@
+{"description":"数字迎新综合服务 · 珠海科技学院新生入学（《人工智能导论》选题六作品）","engines":{"node":">=18"},"main":"server.js","name":"yingxin-site","scripts":{"start":"node server.js"},"version":"1.0.0"}

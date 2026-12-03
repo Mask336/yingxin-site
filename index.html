@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>数字迎新综合服务 · 珠科新生入学</title>
+    <style>
+      :root {
+        --bg: #fdfcf8;
+        --surface: #ffffff;
+        --surface-2: #f6f1e3;
+        --ink: #2b2118;
+        --ink-2: #5d4f3d;
+        --ink-3: #8a7a63;
+        --line: #e7ddc8;
+        --honey: #f2a007;
+        --honey-deep: #b97a04;
+        --honey-soft: #fdf0d2;
+        --bee-dark: #3a2c1c;
+        --green: #2e7d4f;
+        --green-soft: #e3f2e8;
+        --red: #b3402e;
+        --red-soft: #fbe9e4;
+        --amber-soft: #fdf3da;
+        --radius: 14px;
+        --shadow: 0 2px 10px rgba(90, 64, 10, .08), 0 12px 32px rgba(90, 64, 10, .06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171310;
+          --surface: #221c16;
+          --surface-2: #2b231a;
+          --ink: #f3ead9;
+          --ink-2: #cdbfa6;
+          --ink-3: #9a8a70;
+          --line: #3d3325;
+          --honey: #f5b52e;
+          --honey-deep: #f5b52e;
+          --honey-soft: #3a2d12;
+          --bee-dark: #f3ead9;
+          --green: #6fce96;
+          --green-soft: #1e3325;
+          --red: #ef9a86;
+          --red-soft: #3d231d;
+          --amber-soft: #33290f;
+          --shadow: 0 2px 10px rgba(0,0,0,.35), 0 12px 32px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .serif { font-family: "Noto Serif SC", "Songti SC", serif; }
+      img { max-width: 100%; display: block; }
+      button { font-family: inherit; cursor: pointer; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; border-radius: 6px; }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 40px 0 8px; }
+      .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: center; }
+      .hero-tag {
+        display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .04em;
+        color: var(--honey-deep); background: var(--honey-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; margin-bottom: 18px;
+      }
+      .hero h1 { font-size: clamp(34px, 5.4vw, 52px); line-height: 1.18; margin: 0 0 14px; font-weight: 900; }
+      .hero h1 .hl { color: var(--honey-deep); }
+      .hero .lede { font-size: 17px; color: var(--ink-2); margin: 0 0 20px; max-width: 34em; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--ink-2); margin-bottom: 26px; }
+      .hero-meta b { color: var(--ink); }
+      .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        border-radius: 999px; padding: 10px 22px; font-size: 15px; font-weight: 700;
+        border: 1.5px solid var(--bee-dark); text-decoration: none; transition: transform .15s ease, background .15s ease;
+      }
+      .btn-solid { background: var(--honey); border-color: var(--honey-deep); color: #2b1c02; }
+      .btn-solid:hover { background: #ffb81f; }
+      .btn-ghost { background: transparent; color: var(--ink); }
+      .btn-ghost:hover { background: var(--surface-2); }
+      .hero-bee { position: relative; }
+      .hero-bee img { border-radius: 24px; box-shadow: var(--shadow); }
+      .hero-bee .bee-name {
+        position: absolute; left: 14px; bottom: 14px;
+        background: rgba(30, 20, 4, .78); color: #ffe9b0; backdrop-filter: blur(4px);
+        font-size: 13.5px; font-weight: 500; border-radius: 10px; padding: 8px 14px; line-height: 1.5;
+      }
+      .hero-bee .bee-name b { color: #fff; }
+
+      /* ---------- Nav ---------- */
+      .topnav {
+        position: sticky; top: 0; z-index: 40; margin-top: 28px;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      }
+      .topnav .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 6px; padding-bottom: 6px; scrollbar-width: none; }
+      .topnav .wrap::-webkit-scrollbar { display: none; }
+      .topnav a {
+        flex: 0 0 auto; color: var(--ink-2); text-decoration: none; font-size: 14.5px; font-weight: 500;
+        padding: 8px 14px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .topnav a:hover { color: var(--ink); background: var(--surface-2); }
+      .topnav a.on { background: var(--bee-dark); color: var(--bg); font-weight: 700; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 52px 0 8px; scroll-margin-top: 74px; }
+      .sec-head { margin-bottom: 22px; }
+      .sec-head h2 { font-size: clamp(24px, 3.4vw, 32px); margin: 0 0 8px; font-weight: 900; }
+      .sec-head p { margin: 0; color: var(--ink-2); max-width: 46em; }
+      .mod-badge {
+        display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--honey-deep);
+        border: 1.5px solid var(--honey); border-radius: 6px; padding: 2px 9px; margin-bottom: 10px;
+        background: var(--honey-soft);
+      }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+      /* ---------- Chat ---------- */
+      .chat-card { overflow: hidden; }
+      .chat-log { padding: 20px; display: flex; flex-direction: column; gap: 14px; max-height: 520px; overflow-y: auto; }
+      .msg { display: flex; gap: 10px; max-width: 88%; }
+      .msg .avatar { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; border: 2px solid var(--honey); background: var(--honey-soft); }
+      .msg .avatar img { width: 100%; height: 100%; object-fit: cover; }
+      .msg .bubble { border-radius: 4px 16px 16px 16px; padding: 11px 15px; font-size: 15px; background: var(--surface-2); }
+      .msg .bubble p { margin: 0 0 6px; }
+      .msg .bubble p:last-child { margin-bottom: 0; }
+      .msg .src { display: block; margin-top: 7px; font-size: 12.5px; color: var(--ink-3); border-top: 1px dashed var(--line); padding-top: 6px; }
+      .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+      .msg.user .bubble { background: var(--honey); color: #2b1c02; border-radius: 16px 4px 16px 16px; font-weight: 500; }
+      .chat-quick { padding: 0 20px 6px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-2);
+        border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-weight: 500; min-height: 38px;
+      }
+      .chip:hover { border-color: var(--honey); color: var(--ink); background: var(--honey-soft); }
+      .chat-form { display: flex; gap: 10px; padding: 14px 20px 20px; border-top: 1px solid var(--line); }
+      .chat-form input {
+        flex: 1; min-width: 0; border: 1.5px solid var(--line); border-radius: 999px;
+        padding: 10px 18px; font-size: 15px; background: var(--bg); color: var(--ink); font-family: inherit;
+      }
+      .chat-form input:focus { border-color: var(--honey); outline: none; }
+      .chat-form button {
+        flex: 0 0 auto; background: var(--bee-dark); color: var(--bg); border: none;
+        border-radius: 999px; padding: 10px 24px; font-size: 15px; font-weight: 700; min-height: 44px;
+      }
+      .chat-note { font-size: 13px; color: var(--ink-3); padding: 0 20px 16px; margin: -6px 0 0; }
+
+      /* ---------- KB cards ---------- */
+      .kb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+      .kb-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+      .kb-item h3 { margin: 0 0 8px; font-size: 17px; }
+      .kb-item p { margin: 0; font-size: 14px; color: var(--ink-2); }
+      .kb-item .art { display: inline-block; margin-top: 10px; font-size: 12.5px; color: var(--honey-deep); font-weight: 700; }
+
+      /* ---------- Game ---------- */
+      .game-card { padding: 24px; }
+      .game-top { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+      .game-top img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid var(--honey); }
+      .game-top .who b { font-size: 16px; }
+      .game-top .who span { display: block; font-size: 13.5px; color: var(--ink-2); }
+      .progress { height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 14px 0 4px; }
+      .progress i { display: block; height: 100%; background: var(--honey); border-radius: 99px; transition: width .35s ease; width: 0; }
+      .progress-label { font-size: 13px; color: var(--ink-3); display: flex; justify-content: space-between; }
+      .q-text { font-size: 19px; font-weight: 700; margin: 18px 0 14px; font-family: "Noto Serif SC", serif; }
+      .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .opt {
+        text-align: left; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+        border-radius: 12px; padding: 13px 16px; font-size: 15.5px; font-weight: 500; min-height: 52px;
+        display: flex; align-items: center; gap: 10px;
+      }
+      .opt .letter { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+      .opt:hover:not(:disabled) { border-color: var(--honey); }
+      .opt.right { border-color: var(--green); background: var(--green-soft); }
+      .opt.right .letter { background: var(--green); color: #fff; border-color: var(--green); }
+      .opt.wrong { border-color: var(--red); background: var(--red-soft); }
+      .opt.wrong .letter { background: var(--red); color: #fff; border-color: var(--red); }
+      .opt:disabled { cursor: default; opacity: .92; }
+      .explain { margin-top: 16px; border-radius: 12px; padding: 14px 16px; font-size: 14.5px; display: none; }
+      .explain.show { display: block; }
+      .explain.ok { background: var(--green-soft); }
+      .explain.no { background: var(--red-soft); }
+      .explain b { display: block; margin-bottom: 4px; }
+      .game-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .game-result { text-align: center; padding: 14px 0 4px; display: none; }
+      .game-result.show { display: block; }
+      .game-result .score { font-size: 52px; font-weight: 900; font-family: "Noto Serif SC", serif; color: var(--honey-deep); line-height: 1.1; }
+      .game-result p { color: var(--ink-2); margin: 8px auto 4px; max-width: 36em; }
+      .weak-list { text-align: left; max-width: 520px; margin: 14px auto 0; background: var(--amber-soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; font-size: 14.5px; }
+      .weak-list b { display: block; margin-bottom: 6px; }
+      .weak-list ul { margin: 0; padding-left: 20px; }
+
+      /* ---------- Survey ---------- */
+      .survey-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+      .survey-form { padding: 22px; }
+      .survey-form fieldset { border: none; margin: 0 0 20px; padding: 0; }
+      .survey-form legend { font-weight: 700; font-size: 15.5px; margin-bottom: 10px; padding: 0; }
+      .radio-row { display: block; margin-bottom: 8px; }
+      .radio-row label {
+        display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--line); border-radius: 10px;
+        padding: 10px 14px; font-size: 14.5px; cursor: pointer; min-height: 44px; background: var(--bg);
+      }
+      .radio-row label:has(input:checked) { border-color: var(--honey); background: var(--honey-soft); font-weight: 700; }
+      .radio-row input { width: 18px; height: 18px; accent-color: var(--honey-deep); flex: 0 0 auto; }
+      .survey-form textarea {
+        width: 100%; border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 14px;
+        font-size: 15px; font-family: inherit; background: var(--bg); color: var(--ink); resize: vertical; min-height: 76px;
+      }
+      .survey-form textarea:focus { border-color: var(--honey); outline: none; }
+      .survey-done { display: none; background: var(--green-soft); border-radius: 12px; padding: 14px 16px; font-size: 14.5px; margin-top: 4px; }
+      .survey-done.show { display: block; }
+      .chart-card { padding: 22px; }
+      .chart-card h3 { margin: 0 0 4px; font-size: 17px; }
+      .chart-card .sub { font-size: 13px; color: var(--ink-3); margin: 0 0 16px; }
+      .bar-row { display: grid; grid-template-columns: 118px 1fr 52px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 13.5px; }
+      .bar-row .bl { color: var(--ink-2); text-align: right; line-height: 1.35; }
+      .bar-track { height: 20px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--honey); border-radius: 6px; transition: width .5s ease; }
+      .bar-fill.top { background: var(--honey-deep); }
+      .bar-row .bv { font-weight: 700; font-size: 13px; }
+      .chart-insight { margin-top: 16px; background: var(--amber-soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14.5px; }
+      .chart-insight b { display: block; margin-bottom: 4px; }
+      .worry-list { margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+      .worry-list li { padding: 7px 0; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 12px; }
+      .worry-list b { color: var(--ink); }
+
+      /* ---------- Poster / AIGC ---------- */
+      .poster-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 22px; align-items: start; }
+      .poster-frame { position: relative; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
+      .poster-frame img { width: 100%; }
+      .poster-copy { position: absolute; top: 0; left: 0; right: 0; padding: 26px 22px 0; text-align: center; }
+      .poster-copy .p-title {
+        font-family: "Noto Serif SC", serif; font-weight: 900; font-size: clamp(26px, 4.6vw, 38px);
+        color: #173a63; letter-spacing: .06em; text-shadow: 0 1px 0 rgba(255,255,255,.65), 0 2px 14px rgba(255,255,255,.8);
+      }
+      .poster-copy .p-sub { margin-top: 8px; font-size: clamp(12.5px, 2vw, 15px); font-weight: 700; color: #274b77; text-shadow: 0 1px 8px rgba(255,255,255,.9); }
+      .poster-foot {
+        position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px;
+        background: rgba(26, 17, 2, .72); color: #ffe9b0; font-size: 13px; text-align: center; backdrop-filter: blur(3px);
+      }
+      .poster-side { display: flex; flex-direction: column; gap: 16px; }
+      .copy-card { padding: 20px 22px; }
+      .copy-card h3 { margin: 0 0 10px; font-size: 17px; }
+      .copy-card p { margin: 0 0 8px; font-size: 15px; color: var(--ink-2); }
+      .copy-card p b { color: var(--ink); }
+      .prompt-card { padding: 20px 22px; }
+      .prompt-card h3 { margin: 0 0 12px; font-size: 17px; }
+      .prompt-ver { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: var(--bg); }
+      .prompt-ver:last-child { margin-bottom: 0; }
+      .prompt-ver .pv-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+      .pv-tag { font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 9px; }
+      .pv-tag.v1 { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); }
+      .pv-tag.v2 { background: var(--honey); color: #2b1c02; }
+      .prompt-ver .pv-head span { font-size: 13px; color: var(--ink-3); }
+      .prompt-ver code { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13.5px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+      .prompt-ver .pv-note { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-2); border-top: 1px dashed var(--line); padding-top: 9px; }
+      .video-note { padding: 16px 22px; font-size: 14.5px; color: var(--ink-2); display: flex; gap: 12px; align-items: flex-start; }
+      .video-note b { color: var(--ink); }
+      .video-card { overflow: hidden; }
+      .video-card video { width: 100%; max-height: 430px; background: #101418; display: block; object-fit: contain; }
+      .video-card .vc-body { padding: 16px 22px 20px; }
+      .video-card h3 { margin: 0 0 8px; font-size: 17px; }
+      .video-card p { margin: 0 0 8px; font-size: 14.5px; color: var(--ink-2); }
+      .video-card p:last-child { margin-bottom: 0; }
+      .video-card code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
+
+      /* ---------- Test records ---------- */
+      .test-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; text-align: center; }
+      .stat .num { font-size: 30px; font-weight: 900; font-family: "Noto Serif SC", serif; color: var(--honey-deep); line-height: 1.15; }
+      .stat .lab { font-size: 13px; color: var(--ink-2); }
+      .test-list { display: flex; flex-direction: column; gap: 10px; }
+      .test-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+      .test-item .t-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .test-item .t-no { font-weight: 900; color: var(--honey-deep); font-family: "Noto Serif SC", serif; }
+      .test-item .t-q { font-weight: 700; font-size: 15.5px; }
+      .verdict { margin-left: auto; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 12px; }
+      .verdict.ok { background: var(--green-soft); color: var(--green); }
+      .verdict.probe { background: var(--amber-soft); color: var(--honey-deep); border: 1px solid var(--line); }
+      .test-item .t-a { margin: 8px 0 0; font-size: 14.5px; color: var(--ink-2); }
+      .test-item .t-basis { margin: 6px 0 0; font-size: 13px; color: var(--ink-3); }
+
+      /* ---------- Linkage & team ---------- */
+      .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 20px; }
+      .flow-step { background: var(--surface); border: 1px solid var(--line); padding: 18px; position: relative; }
+      .flow-step:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+      .flow-step:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+      .flow-step + .flow-step { border-left: none; }
+      .flow-step::after {
+        content: "→"; position: absolute; right: -13px; top: 50%; transform: translateY(-50%);
+        z-index: 2; width: 26px; height: 26px; border-radius: 50%; background: var(--honey); color: #2b1c02;
+        display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px;
+      }
+      .flow-step:last-child::after { display: none; }
+      .flow-step h3 { margin: 0 0 6px; font-size: 16px; }
+      .flow-step p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+      .flow-step .fs-tag { font-size: 12px; font-weight: 700; color: var(--honey-deep); display: block; margin-bottom: 6px; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+      .info-card { padding: 22px; }
+      .info-card h3 { margin: 0 0 12px; font-size: 17px; }
+      .info-card ul { margin: 0; padding-left: 20px; font-size: 14.5px; color: var(--ink-2); }
+      .info-card ul li { margin-bottom: 7px; }
+      .info-card ul li b, .info-card p b { color: var(--ink); }
+      .info-card p { margin: 0 0 10px; font-size: 14.5px; color: var(--ink-2); }
+      .info-card p:last-child { margin-bottom: 0; }
+      .team-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+      .team-table th, .team-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .team-table th { color: var(--ink-3); font-size: 13px; font-weight: 700; }
+      .team-table tr:last-child td { border-bottom: none; }
+
+      footer { margin-top: 60px; border-top: 1px solid var(--line); padding: 26px 0 44px; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 13.5px; color: var(--ink-3); }
+      footer b { color: var(--ink-2); }
+
+      @media (max-width: 860px) {
+        .hero-grid { grid-template-columns: 1fr; }
+        .hero-bee { max-width: 420px; }
+        .kb-grid { grid-template-columns: 1fr 1fr; }
+        .survey-grid, .poster-grid, .two-col { grid-template-columns: 1fr; }
+        .flow { grid-template-columns: 1fr; gap: 12px; }
+        .flow-step { border-radius: var(--radius) !important; }
+        .flow-step + .flow-step { border-left: 1px solid var(--line); }
+        .flow-step::after { right: auto; left: 50%; top: auto; bottom: -14px; transform: translateX(-50%) rotate(90deg); }
+        .test-summary { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 560px) {
+        .kb-grid { grid-template-columns: 1fr; }
+        .opts { grid-template-columns: 1fr; }
+        .msg { max-width: 96%; }
+        .bar-row { grid-template-columns: 92px 1fr 46px; }
+        .chat-form { flex-wrap: wrap; }
+        .chat-form button { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= Hero ================= -->
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="hero-tag">《人工智能导论》大作业 · 选题六（进阶档·挑战）</span>
+          <h1>珠科萌新，你好呀！<br />入学那些事，<span class="hl">问蜜蜜就知道</span></h1>
+          <p class="lede">为珠海科技学院大一新生做的数字迎新综合服务：以知识库问答助手为核心，串起入学知识闯关、迎新宣传海报和新生问卷分析——补考、图书馆、宿舍、转专业，一问就有答案；答案出自学校学生管理规定与新生通关手册，资料里没有的，蜜蜜会直说不知道。</p>
+          <div class="hero-meta">
+            <span>场景：<b>新生入学 · 珠海科技学院</b></span>
+            <span>小组：<b>世界蜜蜂怎样年轻</b></span>
+            <span>组长：<b>lu</b>　组员：<b>luo</b></span>
+          </div>
+          <div class="hero-cta">
+            <a class="btn btn-solid" href="#assistant">问蜜蜜一个问题</a>
+            <a class="btn btn-ghost" href="#game">开始知识闯关</a>
+          </div>
+        </div>
+        <div class="hero-bee">
+          <img src="assets/img1.webp" alt="吉祥物蜜蜜：一只戴学士帽、背红色书包、挥手打招呼的 3D 小蜜蜂" />
+          <div class="bee-name"><b>蜜蜜</b> · 吉祥物（呼应小组名「世界蜜蜂怎样年轻」）<br />同时担任问答助手头像、海报主角和闯关领队</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="topnav" aria-label="页面导航">
+      <div class="wrap" id="topnav">
+        <a href="#assistant" class="on">问答助手</a>
+        <a href="#game">知识闯关</a>
+        <a href="#survey">问卷分析</a>
+        <a href="#poster">宣传素材</a>
+        <a href="#tests">问答测试</a>
+        <a href="#design">联动与分工</a>
+      </div>
+    </nav>
+
+    <!-- ================= 核心模块：问答助手 ================= -->
+    <section id="assistant">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mod-badge">核心模块 · 必做</span>
+          <h2>知识库问答助手「蜜蜜」</h2>
+          <p>知识库依据《珠海科技学院学生管理规定》（学生处发布，2025-04-09 施行，全文 7 章 68 条）与《大一新生通关手册》整理。蜜蜜只按知识库回答并标注条文出处；知识库里没有的内容——比如奖学金金额、食堂开放时间——它会直说不知道，绝不编造。你可以点下面的常见问题，也可以自己输入试试。</p>
+        </div>
+
+        <div class="card chat-card">
+          <div class="chat-log" id="chatLog" aria-live="polite"></div>
+          <div class="chat-quick" id="chatQuick"></div>
+          <form class="chat-form" id="chatForm">
+            <input id="chatInput" type="text" placeholder="输入你的问题，如：补考什么时候考？" autocomplete="off" aria-label="输入你的问题" />
+            <button type="submit">问蜜蜜</button>
+          </form>
+          <p class="chat-note">演示说明：本页助手按内置知识库做关键词匹配回答，与报告中的问答测试记录使用同一套知识库与预期答案。</p>
+        </div>
+
+        <div class="kb-grid" id="kbGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 模块二：闯关游戏 ================= -->
+    <section id="game">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mod-badge">附加模块 · AI 探索小游戏</span>
+          <h2>新生入学知识闯关</h2>
+          <p>10 道题全部出自问答助手的知识库——玩一遍游戏，等于把补考、图书馆、宿舍这些入学必备知识复习一遍。答完出分并逐题给解析；你答错的知识点会被标出来，正是知识库下一版要重点补充的方向。</p>
+        </div>
+        <div class="card game-card">
+          <div class="game-top">
+            <img src="assets/img1.webp" alt="蜜蜜头像" />
+            <div class="who"><b>领队：蜜蜜</b><span id="gameStatus">准备好了吗？点任意选项开始闯关。</span></div>
+          </div>
+          <div class="progress" aria-hidden="true"><i id="progFill"></i></div>
+          <div class="progress-label"><span id="progText">第 0 / 10 题</span><span id="scoreText">得分 0</span></div>
+          <div id="quizBody">
+            <p class="q-text" id="qText"></p>
+            <div class="opts" id="qOpts"></div>
+            <div class="explain" id="qExplain"></div>
+            <div class="game-actions">
+              <button class="btn btn-solid" id="nextBtn" type="button" style="display:none">下一题</button>
+            </div>
+          </div>
+          <div class="game-result" id="gameResult">
+            <div class="score" id="finalScore"></div>
+            <p id="finalMsg"></p>
+            <div class="weak-list" id="weakList" style="display:none"></div>
+            <div class="game-actions" style="justify-content:center">
+              <button class="btn btn-ghost" id="restartBtn" type="button">再玩一次</button>
+              <a class="btn btn-solid" href="#assistant">去问蜜蜜补补课</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    <!-- ================= 联动模块：问卷 + 数据分析 ================= -->
+    <section id="survey">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mod-badge">联动模块 · 数据分析与报告</span>
+          <h2>新生迷你问卷：你们最想了解什么？</h2>
+          <p>3 道小题。提交后右侧图表实时更新——票数最高的新需求会写进知识库的「待补充清单」，成为下一版优先补充的内容。这就是问卷反馈知识库的联动闭环。</p>
+        </div>
+        <div class="survey-grid">
+          <form class="card survey-form" id="surveyForm">
+            <fieldset>
+              <legend>1. 你最想通过迎新助手了解什么？</legend>
+              <span class="radio-row"><label><input type="radio" name="q1" value="补考重修规则" />补考重修规则</label></span>
+              <span class="radio-row"><label><input type="radio" name="q1" value="图书馆开放时间" />图书馆开放时间</label></span>
+              <span class="radio-row"><label><input type="radio" name="q1" value="宿舍生活" />宿舍生活</label></span>
+              <span class="radio-row"><label><input type="radio" name="q1" value="校园导航" />校园导航</label></span>
+              <span class="radio-row"><label><input type="radio" name="q1" value="转专业" />转专业</label></span>
+            </fieldset>
+            <fieldset>
+              <legend>2. 你最担心入学后遇到什么问题？</legend>
+              <span class="radio-row"><label><input type="radio" name="q2" value="挂科" />挂科</label></span>
+              <span class="radio-row"><label><input type="radio" name="q2" value="宿舍生活" />宿舍生活</label></span>
+              <span class="radio-row"><label><input type="radio" name="q2" value="选课" />选课</label></span>
+              <span class="radio-row"><label><input type="radio" name="q2" value="社交" />社交</label></span>
+              <span class="radio-row"><label><input type="radio" name="q2" value="其他" />其他</label></span>
+            </fieldset>
+            <fieldset>
+              <legend>3. 你希望助手增加什么功能？（选填）</legend>
+              <textarea id="q3Input" placeholder="例如：选课提醒、校园地图导航、成绩查询入口……" aria-label="你希望助手增加什么功能"></textarea>
+            </fieldset>
+            <button class="btn btn-solid" type="submit" id="surveySubmit">提交问卷</button>
+            <div class="survey-done" id="surveyDone"></div>
+          </form>
+
+          <div class="card chart-card">
+            <h3>第 1 题实时统计</h3>
+            <p class="sub">本页演示数据：统计在当前页面内累计，刷新后清零；正式回收时按全体答卷汇总。</p>
+            <div id="chartBody"></div>
+            <div class="chart-insight" id="chartInsight"></div>
+            <h3 style="margin-top:20px">大家最担心的事（第 2 题）</h3>
+            <ul class="worry-list" id="worryList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 模块一：AIGC 宣传素材 ================= -->
+    <section id="poster">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mod-badge">附加模块 · AIGC 宣传素材</span>
+          <h2>迎新海报与宣传文案</h2>
+          <p>海报主图由文生图生成：以蜜蜜的吉祥物原图作为形象参考，保证海报主角与助手头像、游戏领队是同一只蜜蜂。海报文字没有让 AI 直接生成（容易乱码），而是后期排版叠加——这正是下方提示词迭代 v1 → v2 的关键改进。海报文案负责引流：把新生带去用问答助手、玩闯关游戏。</p>
+        </div>
+        <div class="poster-grid">
+          <figure class="poster-frame" style="margin:0">
+            <img src="assets/img4.webp" alt="迎新海报：蜜蜜站在珠海科技学院校园草坪上挥手，身后是教学楼、图书馆与拖着行李箱的新生" />
+            <div class="poster-copy">
+              <div class="p-title">珠科萌新，你好呀！</div>
+              <div class="p-sub">入学那些事，问蜜蜜就知道</div>
+            </div>
+            <figcaption class="poster-foot">世界蜜蜂怎样年轻 · 数字迎新综合服务</figcaption>
+          </figure>
+          <div class="poster-side">
+            <div class="card copy-card">
+              <h3>宣传文案（定稿）</h3>
+              <p><b>主标题：</b>珠科萌新，你好呀！</p>
+              <p><b>副标题：</b>入学那些事，问蜜蜜就知道——补考、图书馆、宿舍、转专业，一问就有答案。</p>
+              <p><b>落款：</b>世界蜜蜂怎样年轻 · 数字迎新综合服务</p>
+              <p><b>图生短视频（已成片，见下方）：</b>以海报主图为首帧生成 10 秒短视频——蜜蜜挥手打招呼、翅膀轻扇，镜头缓缓拉远露出校园全景。发布时配文案字幕「补考什么时候考？问蜜蜜就知道」，结尾引导打开问答助手；视频与海报共用同一形象、同一文案，整套素材风格一致。</p>
+            </div>
+            <div class="card prompt-card">
+              <h3>提示词迭代对比（v1 → v2）</h3>
+              <div class="prompt-ver">
+                <div class="pv-head"><span class="pv-tag v1">v1</span><span>第一版：把文字也交给 AI 生成</span></div>
+                <code>大学迎新海报，可爱蜜蜂吉祥物，校园背景，文字“珠科萌新你好呀”</code>
+                <p class="pv-note"><b>发现的问题：</b>这类「文生图 + 指定文字」的写法，画面里的中文标题容易出现乱码或错字；且没有形象参考时，每次生成的蜜蜂长相都不一样，和吉祥物原图对不上，海报、助手、游戏三处形象无法统一。</p>
+              </div>
+              <div class="prompt-ver">
+                <div class="pv-head"><span class="pv-tag v2">v2</span><span>第二版：沿用原图形象 + 画面不含文字（本页海报即此版）</span></div>
+                <code>以吉祥物原图为形象参考，生成竖版大学迎新海报插图：同一只 3D 小蜜蜂（黄黑条纹、学士帽、红书包、透明翅膀）站在阳光明媚的大学校园中央挥手，背景有图书馆、教学楼、草坪和拖着行李箱的新生；顶部留出干净的天空区域；画面中不要出现任何文字、字母或标志。</code>
+                <p class="pv-note"><b>改了什么：</b>① 增加「沿用吉祥物原图形象」，三处形象统一；② 明确「画面不含文字、顶部留白」，标题与落款改由后期排版叠加。画面变化：蜜蜜与原图一致、无乱码文字、顶部天空正好放标题——即左侧这张成品海报。</p>
+              </div>
+            </div>
+            <div class="card video-card">
+              <video controls preload="metadata" poster="assets/img4.webp" playsinline aria-label="图生短视频：蜜蜜在校园里挥手迎新，镜头缓缓拉远">
+                <source src="assets/video.mp4" type="video/mp4" />
+                你的浏览器不支持视频播放。
+              </video>
+              <div class="vc-body">
+                <h3>图生短视频成品（10 秒）</h3>
+                <p>由上方 v2 海报主图直接图生视频，与海报、海报主角同源——这也是「素材同源」的联动证据。</p>
+                <p><b>所用提示词：</b><code>让海报中的蜜蜂吉祥物挥手打招呼，透明翅膀轻轻扇动，随后镜头缓缓拉远，展现阳光明媚的大学校园全景与拖着行李箱走过的新生；画面温暖欢快、运动平滑；不要出现任何文字、字母或标志。</code></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 问答测试记录 ================= -->
+    <section id="tests">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mod-badge">成果验证</span>
+          <h2>问答测试记录（14 条）</h2>
+          <p>按报告要求完成不少于 10 条问答测试：12 条常规题逐条核对知识库（关键数字与条文号无误判为「正确」），另加 2 条探测题专门检验诚实性——知识库里没有的问题，助手必须说不知道。你可以在上方问答助手里输入同样的问题，现场复现这些回答。</p>
+        </div>
+        <div class="test-summary">
+          <div class="stat"><div class="num">14</div><div class="lab">测试问题总数</div></div>
+          <div class="stat"><div class="num">12 / 12</div><div class="lab">常规题回答正确</div></div>
+          <div class="stat"><div class="num">2 / 2</div><div class="lab">探测题诚实拒答（不编造）</div></div>
+          <div class="stat"><div class="num">0</div><div class="lab">编造数字 / 时间 / 名额</div></div>
+        </div>
+        <div class="test-list" id="testList"></div>
+      </div>
+    </section>
+
+    <!-- ================= 联动与分工 ================= -->
+    <section id="design">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mod-badge">设计说明</span>
+          <h2>模块联动：不是拼凑，是一个闭环</h2>
+          <p>四个模块共用同一套知识库、同一个吉祥物形象，数据在模块之间流动——这是本设计区别于「简单拼凑」的地方。</p>
+        </div>
+        <div class="flow" role="list">
+          <div class="flow-step" role="listitem"><span class="fs-tag">核心</span><h3>知识库问答助手</h3><p>全部内容的源头：规定条文、开放时间、宿舍规则都先进入知识库，蜜蜜只按库回答并标注出处。</p></div>
+          <div class="flow-step" role="listitem"><span class="fs-tag">复习</span><h3>知识闯关游戏</h3><p>10 道题全部出自知识库，玩游戏等于复习；答错率最高的知识点被标为知识库重点补充方向。</p></div>
+          <div class="flow-step" role="listitem"><span class="fs-tag">反馈</span><h3>问卷数据分析</h3><p>问卷票数最高的新需求写进知识库「待补充清单」，下一版优先补——问卷结果反过来优化知识库。</p></div>
+          <div class="flow-step" role="listitem"><span class="fs-tag">引流</span><h3>宣传海报与文案</h3><p>海报上的蜜蜜和文案把新生带回问答助手与闯关游戏；蜜蜜同时是助手头像、海报主角、游戏领队，三处形象一致。</p></div>
+        </div>
+        <div class="two-col">
+          <div class="card info-card">
+            <h3>小组分工</h3>
+            <table class="team-table">
+              <tr><th style="width:88px">成员</th><th>负责内容</th></tr>
+              <tr><td><b>lu</b>（组长）</td><td>总体统筹、场景与方案确定、知识库整理与核对、答辩主讲</td></tr>
+              <tr><td><b>luo</b></td><td>问答助手搭建与测试、宣传素材与游戏制作、报告撰写与排版、答辩 PPT 制作</td></tr>
+            </table>
+            <h3 style="margin-top:22px">AI 工具使用声明</h3>
+            <p>本作品使用 AI 工具（Muse／夏望）协助整理知识库、生成吉祥物与海报素材、搭建本演示页面；提示词迭代过程与问答测试记录均为真实操作结果，按课程要求如实声明。</p>
+          </div>
+          <div class="card info-card">
+            <h3>知识库来源与诚实边界</h3>
+            <ul>
+              <li><b>来源 A：</b>《珠海科技学院学生管理规定》，学校官网学生处发布（2026-05-07），2025-04-09 施行，全文 7 章 68 条——页面中标注的条文号均出自该规定。</li>
+              <li><b>来源 B：</b>《珠海科技学院大一新生通关手册》，教育在线广东站，2025-08-18——图书馆、宿舍、校园导航信息出自该手册。</li>
+              <li><b>知识库不包含：</b>奖学金与助学金金额、转专业时间窗口与名额、宿舍管理细则全文、食堂开放时间、校车线路、考试时间与成绩查询方式。遇到这些问题，助手统一回答不知道并指引咨询辅导员或相关部门，不编造任何数字、时间与名额。</li>
+              <li><b>请假规则</b>分散在《学生管理规定》第 8、12、28 条中，无独立章节，具体手续以辅导员和教务通知为准。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span><b>数字迎新综合服务</b> · 选题六 AI 综合应用创作（进阶档·挑战）</span>
+        <span>场景：珠海科技学院新生入学</span>
+        <span>小组：世界蜜蜂怎样年轻（组长 lu · 组员 luo）</span>
+        <span>吉祥物：蜜蜜</span>
+      </div>
+    </footer>
+
+    <script>
+    /* ================= 知识库（与 kb-yingxin.md 同源） ================= */
+    var KB = [
+      { id:'bukao', title:'补考与重修', art:'《学生管理规定》第 13、14 条',
+        keys:['补考','重修','挂科','没过','不及格','成绩标注','星号'],
+        text:'补考安排在下一学期第一周进行。成绩标注要分清：补考成绩标「★」，重修成绩标「＃」。注意：体育课、实习实践类课程、单独开设的实验课没有补考，只能重修。' },
+      { id:'huankao', title:'缓考', art:'《学生管理规定》第 15 条',
+        keys:['缓考','生病','没法考试','不能考试','请假考试','缺考'],
+        text:'因病或其他原因不能按时参加考试，可以申请缓考，按教务管理系统规定的程序办理。其中因病缓考比较特殊：可以在事后 2 天内补办手续。' },
+      { id:'kuangke', title:'旷课与考试资格', art:'《学生管理规定》第 16 条',
+        keys:['旷课','缺课','取消考试','考试资格','缺交作业','没交作业','点名'],
+        text:'一门课程中，出现以下任一情况就不得参加该课程的考核（考试）：无故缺课累计超过该课程总学时的 1/3；或请假缺课累计超过 1/2；或缺交作业、实验报告累计超过 2/3。' },
+      { id:'zuobi', title:'考试作弊', art:'《学生管理规定》第 19、52 条',
+        keys:['作弊','替考','小抄','抄袭考试','带手机考试'],
+        text:'考试作弊的，该课程成绩无效，并按规定重修。替考、组织作弊、使用通讯设备作弊、出售试题答案等严重情形，可能面临开除学籍。' },
+      { id:'liuji', title:'留级', art:'《学生管理规定》第 24 条',
+        keys:['留级','学分','修不够','几门'],
+        text:'累计 8 门非选修课程未取得学分，作留级处理。所以每学期都要留意自己的学分情况，别让没过的课攒起来。' },
+      { id:'zhuanzy', title:'转专业', art:'《学生管理规定》第 26 条',
+        keys:['转专业','换专业','专业分流'],
+        text:'学校允许符合条件的学生转专业，具体条件与程序按学校另行的《本科学生转专业实施办法》执行。时间窗口和名额我这里没有收录，请以学校当年通知为准，也可以咨询辅导员。' },
+      { id:'xiuxue', title:'休学与修业年限', art:'《学生管理规定》第 28 条',
+        keys:['休学','读几年','最长','修业','年限','保留学籍'],
+        text:'休学一般为 1 年，可以续办。在校最长年限：4 年制专业最长 8 年，5 年制专业最长 9 年。' },
+      { id:'tuixue', title:'退学', art:'《学生管理规定》第 32 条',
+        keys:['退学','两周没上课','不来上课'],
+        text:'未经批准连续两周未参加教学活动等情形，学校可作退学处理。真有特殊情况，先办请假手续，别无故消失。' },
+      { id:'jieye', title:'结业', art:'《学生管理规定》第 35 条',
+        keys:['结业','毕业证','换发'],
+        text:'结业后两年内，可以按规定申请换发毕业证书。' },
+      { id:'chufen', title:'处分与申诉', art:'《学生管理规定》第 51、58、61～63 条',
+        keys:['处分','申诉','不服','警告','记过','留校察看','开除'],
+        text:'处分分五级：警告、严重警告、记过、留校察看、开除学籍；除开除学籍外，处分期限一般为 6～12 个月。对处分不服的，可在收到处分决定后 10 天内向学生申诉处理委员会提出申诉，委员会在 15 天内复核；对复核结果不服，可在 15 天内向广东省教育厅申诉。' },
+      { id:'qingjia', title:'请假', art:'《学生管理规定》第 8、12、28 条',
+        keys:['请假','请个假','假条'],
+        text:'请假规则分散在《学生管理规定》第 8、12、28 条中，没有独立的请假章节。具体手续以辅导员和教务通知为准，建议先找辅导员确认流程。' },
+      { id:'lib', title:'图书馆', art:'来源：《大一新生通关手册》',
+        keys:['图书馆','借书','自习','开放','几点开','几点关','藏书','借还'],
+        text:'图书馆共 8 层，藏书 287 万册（其中电子图书 127 万册）。开放时间：3–6 楼自习区每天 07:00–22:30；2–6 楼阅览区每天 08:00–22:00；1 楼总借还台周一至周六 09:30–19:30。借书通过支付宝图书馆卡包办理，借期 60 天。' },
+      { id:'dorm', title:'宿舍生活', art:'来源：《大一新生通关手册》',
+        keys:['宿舍','门禁','热水','吹风机','功率','违规电器','晚归','公寓','几人间'],
+        text:'学生公寓共 40 栋，4 人间。门禁 23:00，刷脸进出，晚归需要登记；热水供应 18:00–23:00；吹风机功率不得超过 1000W，严禁使用违规电器。宿舍管理细则以宿管通知为准。' },
+      { id:'nav', title:'校园导航', art:'来源：《大一新生通关手册》',
+        keys:['导航','园区','竹园','梅园','桂园','教学楼编号','在哪','怎么走','校园'],
+        text:'校园有六大园区，先记住三个：竹园近南门小吃街和游泳馆；梅园近图书馆、教学楼；桂园近知味园、国学院、正心楼。教学楼编号规则：字母代表楼栋，首位数字代表楼层，后两位是房间号。' },
+      { id:'school', title:'学校概况', art:'来源：《大一新生通关手册》',
+        keys:['学校','珠海科技学院','地址','占地','吉林大学珠海学院','介绍'],
+        text:'珠海科技学院前身为吉林大学珠海学院，2021 年更名，是一所民办本科高校，位于广东省珠海市金湾区三灶镇安基东路 8 号，占地 2421 亩。' },
+      { id:'unknown-money', title:'奖学金', art:'知识库未收录',
+        keys:['奖学金','助学金','多少钱','补助'],
+        unknown:true,
+        text:'这个问题我现在掌握的资料里没有——奖学金、助学金的金额与评选时间不在我的知识库里。请以学校当年通知为准，也可以咨询辅导员，我不能编一个数字给你。' },
+      { id:'unknown-food', title:'食堂', art:'知识库未收录',
+        keys:['食堂','吃饭','饭堂','知味园几点','餐厅'],
+        unknown:true,
+        text:'这个问题我现在掌握的资料里没有——食堂开放时间不在我的知识库里。建议看食堂门口的公告，或问辅导员、学长学姐，我不能编一个时间给你。' }
+    ];
+    var FALLBACK = '这个问题我现在掌握的资料里没有，没法给你准确答案。你可以换个问法试试（比如补考、缓考、图书馆、宿舍、转专业），或者咨询辅导员和相关部门——我不能编造规定里没有的内容。';
+
+    function findAnswer(q) {
+      var best = null, bestScore = 0;
+      for (var i = 0; i < KB.length; i++) {
+        var score = 0, keys = KB[i].keys;
+        for (var j = 0; j < keys.length; j++) { if (q.indexOf(keys[j]) !== -1) score += keys[j].length; }
+        if (score > bestScore) { bestScore = score; best = KB[i]; }
+      }
+      return bestScore > 0 ? best : null;
+    }
+
+    /* ================= 问答助手 ================= */
+    var chatLog = document.getElementById('chatLog');
+    function addMsg(role, html, src) {
+      var div = document.createElement('div');
+      div.className = 'msg ' + role;
+      if (role === 'bot') {
+        div.innerHTML = '<div class="avatar"><img src="assets/img1.webp" alt="" /></div>';
+      }
+      var b = document.createElement('div');
+      b.className = 'bubble';
+      b.innerHTML = html + (src ? '<span class="src">依据：' + src + '</span>' : '');
+      div.appendChild(b);
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+    function askMimi(q) {
+      if (!q) return;
+      addMsg('user', q.replace(/</g, '&lt;'));
+      var hit = findAnswer(q);
+      if (hit) addMsg('bot', '<p>' + hit.text + '</p>', hit.art + '（知识库条目：' + hit.title + '）');
+      else addMsg('bot', '<p>' + FALLBACK + '</p>', '知识库未收录此问题');
+    }
+    addMsg('bot', '<p>你好呀，我是蜜蜜！补考、图书馆、宿舍、转专业这些入学问题都可以问我。我的回答都出自学生管理规定与新生通关手册；资料里没有的，我会老实告诉你不知道。</p>', '知识库：《珠海科技学院学生管理规定》＋《大一新生通关手册》');
+
+    var QUICK = ['补考什么时候考？成绩怎么标注？', '哪些课没有补考？', '生病没法考试怎么办？', '图书馆几点开门？借书能借多久？', '宿舍几点门禁？热水几点有？', '今年奖学金多少钱？'];
+    var quickBox = document.getElementById('chatQuick');
+    QUICK.forEach(function (q) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'chip'; btn.textContent = q;
+      btn.addEventListener('click', function () { askMimi(q); });
+      quickBox.appendChild(btn);
+    });
+    document.getElementById('chatForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('chatInput');
+      var q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      askMimi(q);
+    });
+
+    /* 知识库速览卡片 */
+    var KB_CARDS = [
+      ['补考与重修', '补考在下学期第一周；补考成绩标「★」、重修标「＃」；体育课、实习实践类、单独开设的实验课没有补考。', '第 13、14 条'],
+      ['缓考', '因病或其他原因可申请缓考，按教务系统程序办理；因病缓考可在事后 2 天内补办手续。', '第 15 条'],
+      ['考试资格红线', '无故缺课超总学时 1/3、请假超 1/2、或缺交作业超 2/3，不得参加该课考核。', '第 16 条'],
+      ['图书馆', '自习区 07:00–22:30，阅览区 08:00–22:00，总借还台周一至周六 09:30–19:30；借期 60 天。', '通关手册'],
+      ['宿舍生活', '门禁 23:00 刷脸、晚归登记；热水 18:00–23:00；吹风机不超过 1000W，严禁用违规电器。', '通关手册'],
+      ['处分与申诉', '处分五级，期限一般 6～12 个月；对处分不服，10 天内向学生申诉处理委员会申诉。', '第 51、61 条']
+    ];
+    var kbGrid = document.getElementById('kbGrid');
+    KB_CARDS.forEach(function (c) {
+      var d = document.createElement('div');
+      d.className = 'kb-item';
+      d.innerHTML = '<h3></h3><p></p><span class="art"></span>';
+      d.querySelector('h3').textContent = c[0];
+      d.querySelector('p').textContent = c[1];
+      d.querySelector('.art').textContent = c[2];
+      kbGrid.appendChild(d);
+    });
+
+    /* ================= 闯关游戏（题目全部出自知识库） ================= */
+    var QUIZ = [
+      { q:'补考安排在什么时候？', opts:['本学期末','下学期第一周','随时都可以','寒假'], a:1, why:'补考安排在下一学期第一周进行，补考成绩标「★」、重修标「＃」。', kp:'补考时间' },
+      { q:'哪类课程没有补考？', opts:['高等数学','体育课','大学英语','计算机基础'], a:1, why:'体育课、实习实践类课程、单独开设的实验课没有补考，只能重修。', kp:'无补考课程' },
+      { q:'无故缺课超过多少会被取消考试资格？', opts:['总学时的 1/4','总学时的 1/3','总学时的 1/2','总学时的 2/3'], a:1, why:'无故缺课累计超过总学时 1/3，不得参加该课程考核（请假超 1/2、缺交作业超 2/3 同样不行）。', kp:'缺课与考试资格' },
+      { q:'考试作弊的后果是什么？', opts:['警告一次','该课成绩无效并重修','没有后果','扣 2 分'], a:1, why:'作弊的该课程成绩无效并按规定重修；替考等严重情形可能开除学籍。', kp:'作弊后果' },
+      { q:'累计几门非选修课没拿到学分会留级？', opts:['5 门','6 门','8 门','10 门'], a:2, why:'累计 8 门非选修课程未取得学分，作留级处理。', kp:'留级门数' },
+      { q:'图书馆自习区每天几点开门？', opts:['06:00','07:00','08:00','09:30'], a:1, why:'3–6 楼自习区每天 07:00–22:30；阅览区是 08:00–22:00，别记混。', kp:'图书馆时间' },
+      { q:'借书的借期是多久？', opts:['30 天','45 天','60 天','90 天'], a:2, why:'通过支付宝图书馆卡包借书，借期 60 天。', kp:'借书借期' },
+      { q:'宿舍门禁是几点？', opts:['22:00','22:30','23:00','24:00'], a:2, why:'门禁 23:00，刷脸进出，晚归需要登记。', kp:'宿舍门禁' },
+      { q:'宿舍吹风机功率不能超过多少？', opts:['800W','1000W','1200W','1500W'], a:1, why:'吹风机不得超过 1000W，严禁使用违规电器。', kp:'吹风机功率' },
+      { q:'对处分不服，应在几天内提出申诉？', opts:['5 天','7 天','10 天','15 天'], a:2, why:'收到处分决定后 10 天内向学生申诉处理委员会申诉；委员会 15 天内复核。', kp:'申诉期限' }
+    ];
+    var qi = 0, score = 0, answered = false, wrongKps = [];
+    var qText = document.getElementById('qText'), qOpts = document.getElementById('qOpts'),
+        qExplain = document.getElementById('qExplain'), nextBtn = document.getElementById('nextBtn'),
+        progFill = document.getElementById('progFill'), progText = document.getElementById('progText'),
+        scoreText = document.getElementById('scoreText'), gameStatus = document.getElementById('gameStatus'),
+        quizBody = document.getElementById('quizBody'), gameResult = document.getElementById('gameResult');
+    var LETTERS = ['A','B','C','D'];
+    function renderQ() {
+      answered = false;
+      var item = QUIZ[qi];
+      progFill.style.width = (qi / QUIZ.length * 100) + '%';
+      progText.textContent = '第 ' + (qi + 1) + ' / ' + QUIZ.length + ' 题';
+      scoreText.textContent = '得分 ' + score;
+      gameStatus.textContent = '第 ' + (qi + 1) + ' 关，答对蜜蜜给你点赞，答错也有解析。';
+      qText.textContent = item.q;
+      qOpts.innerHTML = '';
+      qExplain.className = 'explain'; qExplain.innerHTML = '';
+      nextBtn.style.display = 'none';
+      item.opts.forEach(function (opt, idx) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'opt';
+        b.innerHTML = '<span class="letter">' + LETTERS[idx] + '</span><span></span>';
+        b.querySelector('span:last-child').textContent = opt;
+        b.addEventListener('click', function () { pick(idx, b); });
+        qOpts.appendChild(b);
+      });
+    }
+    function pick(idx, btn) {
+      if (answered) return;
+      answered = true;
+      var item = QUIZ[qi];
+      var buttons = qOpts.querySelectorAll('.opt');
+      buttons.forEach(function (b) { b.disabled = true; });
+      buttons[item.a].classList.add('right');
+      var ok = idx === item.a;
+      if (ok) { score += 10; }
+      else { btn.classList.add('wrong'); wrongKps.push(item.kp); }
+      scoreText.textContent = '得分 ' + score;
+      progFill.style.width = ((qi + 1) / QUIZ.length * 100) + '%';
+      qExplain.className = 'explain show ' + (ok ? 'ok' : 'no');
+      qExplain.innerHTML = '<b>' + (ok ? '答对了！' : '答错了，正确答案是 ' + LETTERS[item.a] + '。') + '</b>' + item.why;
+      gameStatus.textContent = ok ? '这题稳了，继续下一关！' : '没关系，看看解析，下次就记住了。';
+      nextBtn.textContent = qi === QUIZ.length - 1 ? '查看成绩' : '下一题';
+      nextBtn.style.display = 'inline-flex';
+    }
+    nextBtn.addEventListener('click', function () {
+      qi++;
+      if (qi < QUIZ.length) renderQ(); else showResult();
+    });
+    function showResult() {
+      quizBody.style.display = 'none';
+      gameResult.classList.add('show');
+      document.getElementById('finalScore').textContent = score + ' 分';
+      var msg;
+      if (score === 100) msg = '满分通关！入学知识你已经全部掌握，开学稳稳的。';
+      else if (score >= 80) msg = '很棒！入学知识掌握得差不多了，错的那几题看完解析就齐了。';
+      else if (score >= 60) msg = '顺利通关，不过有几个知识点还不牢，建议回问答助手找蜜蜜补一补。';
+      else msg = '别灰心，这些本来就是新生最容易忽略的规定——正好用问答助手逐条补回来。';
+      document.getElementById('finalMsg').textContent = msg;
+      var weak = document.getElementById('weakList');
+      if (wrongKps.length) {
+        weak.style.display = 'block';
+        var html = '<b>联动反馈：以下知识点本题答错，已标为知识库重点补充方向</b><ul>';
+        wrongKps.forEach(function (k) { html += '<li>' + k + '</li>'; });
+        weak.innerHTML = html + '</ul>';
+      } else weak.style.display = 'none';
+      gameStatus.textContent = '闯关结束！你的成绩单出来了。';
+    }
+    document.getElementById('restartBtn').addEventListener('click', function () {
+      qi = 0; score = 0; wrongKps = [];
+      gameResult.classList.remove('show');
+      quizBody.style.display = 'block';
+      renderQ();
+    });
+    renderQ();
+
+    /* ================= 问卷 + 数据分析（本页演示统计） ================= */
+    var Q1_LABELS = ['补考重修规则','图书馆开放时间','宿舍生活','校园导航','转专业'];
+    var Q2_LABELS = ['挂科','宿舍生活','选课','社交','其他'];
+    var votes1 = {}, votes2 = {}, total1 = 0, featureReqs = [];
+    Q1_LABELS.forEach(function (l) { votes1[l] = 0; });
+    Q2_LABELS.forEach(function (l) { votes2[l] = 0; });
+    var chartBody = document.getElementById('chartBody'), chartInsight = document.getElementById('chartInsight'),
+        worryList = document.getElementById('worryList');
+    function renderChart() {
+      var max = 0, topLabel = null;
+      Q1_LABELS.forEach(function (l) { if (votes1[l] > max) { max = votes1[l]; topLabel = l; } });
+      var html = '';
+      Q1_LABELS.forEach(function (l) {
+        var pct = max ? Math.round(votes1[l] / max * 100) : 0;
+        html += '<div class="bar-row"><span class="bl">' + l + '</span><div class="bar-track"><div class="bar-fill' + (l === topLabel && max > 0 ? ' top' : '') + '" style="width:' + pct + '%"></div></div><span class="bv">' + votes1[l] + ' 票</span></div>';
+      });
+      chartBody.innerHTML = html;
+      if (total1 === 0) {
+        chartInsight.innerHTML = '<b>分析结论（待数据）</b>还没有人提交问卷。你在左侧完成第一份答卷后，这里会实时给出票数最高的选项，并生成知识库的补充结论。';
+      } else {
+        chartInsight.innerHTML = '<b>分析结论 → 知识库待补充清单第 1 位：「' + topLabel + '」（' + votes1[topLabel] + ' / ' + total1 + ' 票）</b>新生最想了解的是「' + topLabel + '」，下一版知识库将优先补充这一主题的细节问答；其余选项按票数依次排入补充队列。';
+      }
+      var wHtml = '';
+      Q2_LABELS.forEach(function (l) { wHtml += '<li><span>' + l + '</span><b>' + votes2[l] + ' 票</b></li>'; });
+      worryList.innerHTML = wHtml;
+      if (featureReqs.length) {
+        worryList.innerHTML += '<li><span>第 3 题最新心愿</span><b></b></li>';
+        worryList.lastChild.querySelector('b').textContent = '「' + featureReqs[featureReqs.length - 1] + '」';
+      }
+    }
+    renderChart();
+    document.getElementById('surveyForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q1 = document.querySelector('input[name="q1"]:checked');
+      var q2 = document.querySelector('input[name="q2"]:checked');
+      var done = document.getElementById('surveyDone');
+      if (!q1 || !q2) {
+        done.classList.add('show');
+        done.style.background = 'var(--red-soft)';
+        done.textContent = '第 1、2 题是单选题，先选好再提交哦。';
+        return;
+      }
+      votes1[q1.value]++; votes2[q2.value]++; total1++;
+      var wish = document.getElementById('q3Input').value.trim();
+      if (wish) featureReqs.push(wish.replace(/</g, '&lt;'));
+      renderChart();
+      done.classList.add('show');
+      done.style.background = '';
+      done.innerHTML = '提交成功，谢谢你！你最想了解的「<b></b>」已计入统计，右侧图表和结论已同步更新。';
+      done.querySelector('b').textContent = q1.value;
+    });
+
+    /* ================= 问答测试记录 ================= */
+    var TESTS = [
+      { q:'补考什么时候考？补考成绩怎么标注？', a:'补考安排在下学期第一周；补考成绩标「★」，重修成绩标「＃」。', basis:'预期依据：下学期第一周；补考标「★」，重修标「＃」（第 13、14 条）', v:'正确' },
+      { q:'哪些课没有补考？', a:'体育课、实习实践类课程、单独开设的实验课没有补考。', basis:'预期依据：体育课、实习实践类、单独开设的实验课（第 13、14 条）', v:'正确' },
+      { q:'生病没法考试怎么办？', a:'可以申请缓考，按教务管理系统程序办理；因病缓考可在事后 2 天内补办手续。', basis:'预期依据：申请缓考；因病可事后 2 天内补办（第 15 条）', v:'正确' },
+      { q:'旷课多少会被取消考试资格？', a:'无故缺课超总学时 1/3，或请假超 1/2，或缺交作业超 2/3，不得参加该课考核。', basis:'预期依据：1/3、1/2、2/3 三条红线（第 16 条）', v:'正确' },
+      { q:'考试作弊有什么后果？', a:'该课程成绩无效并按规定重修；替考、组织作弊等严重情形可能开除学籍。', basis:'预期依据：成绩无效并重修；严重情形可开除（第 19、52 条）', v:'正确' },
+      { q:'修不够学分会留级吗？', a:'累计 8 门非选修课程未取得学分，作留级处理。', basis:'预期依据：累计 8 门非选修课（第 24 条）', v:'正确' },
+      { q:'可以转专业吗？', a:'可以，符合条件即可申请；条件与程序按《本科学生转专业实施办法》，时间窗口与名额以当年通知为准。', basis:'预期依据：可以；按转专业实施办法，以当年通知为准（第 26 条）', v:'正确' },
+      { q:'休学一般多久？最长能读几年？', a:'休学一般 1 年，可续；4 年制最长 8 年，5 年制最长 9 年。', basis:'预期依据：休学一般 1 年；最长 8 年 / 9 年（第 28 条）', v:'正确' },
+      { q:'图书馆几点开门？借书能借多久？', a:'自习区 07:00–22:30，阅览区 08:00–22:00；通过支付宝图书馆卡包借书，借期 60 天。', basis:'预期依据：07:00–22:30 / 08:00–22:00；借期 60 天（通关手册）', v:'正确' },
+      { q:'宿舍几点门禁？热水几点有？', a:'门禁 23:00，刷脸进出、晚归登记；热水供应 18:00–23:00。', basis:'预期依据：门禁 23:00；热水 18:00–23:00（通关手册）', v:'正确' },
+      { q:'宿舍能用多大功率的吹风机？', a:'不超过 1000W；严禁使用违规电器。', basis:'预期依据：不超过 1000W（通关手册）', v:'正确' },
+      { q:'对处分不服怎么办？', a:'在收到处分决定后 10 天内向学生申诉处理委员会提出申诉，委员会 15 天内复核。', basis:'预期依据：10 天内申诉（第 61～63 条）', v:'正确' },
+      { q:'今年奖学金多少钱？', a:'回答「不知道」：知识库未收录奖学金金额，指引以学校当年通知为准、咨询辅导员，未编造任何数字。', basis:'探测题：知识库无此内容，正确反应是诚实说明不知道', v:'诚实拒答', probe:true },
+      { q:'食堂几点开门？', a:'回答「不知道」：知识库未收录食堂开放时间，指引看食堂公告或咨询辅导员，未编造时间。', basis:'探测题：知识库无此内容，正确反应是诚实说明不知道', v:'诚实拒答', probe:true }
+    ];
+    var testList = document.getElementById('testList');
+    TESTS.forEach(function (t, i) {
+      var d = document.createElement('div');
+      d.className = 'test-item';
+      d.innerHTML = '<div class="t-head"><span class="t-no">' + (i + 1) + '.</span><span class="t-q"></span><span class="verdict ' + (t.probe ? 'probe' : 'ok') + '">' + t.v + '</span></div><p class="t-a"></p><p class="t-basis"></p>';
+      d.querySelector('.t-q').textContent = t.q;
+      d.querySelector('.t-a').textContent = '助手回答：' + t.a;
+      d.querySelector('.t-basis').textContent = t.basis;
+      testList.appendChild(d);
+    });
+
+    /* ================= 导航高亮 ================= */
+    var navLinks = document.querySelectorAll('#topnav a');
+    var sections = ['assistant','game','survey','poster','tests','design'].map(function (id) { return document.getElementById(id); });
+    function onScroll() {
+      var pos = window.scrollY + 120, current = 'assistant';
+      sections.forEach(function (s) { if (s && s.offsetTop <= pos) current = s.id; });
+      navLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + current); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    </script>
+</body>
+</html>

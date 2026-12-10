@@ -74,29 +74,27 @@
       .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
 
       /* ---------- Hero ---------- */
-      .hero { padding: 28px 0 8px; }
+      .hero { padding: 16px 0 8px; }
       .hero-center { text-align: center; max-width: 840px; margin: 0 auto; }
       .hero-tag {
         display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .04em;
         color: var(--honey-deep); background: var(--honey-soft);
-        border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; margin-bottom: 12px;
+        border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; margin-bottom: 8px;
       }
-      .hero h1 { font-size: clamp(34px, 4.8vw, 48px); line-height: 1.2; margin: 0 0 12px; font-weight: 900; }
+      .hero h1 { font-size: clamp(32px, 4.5vw, 44px); line-height: 1.2; margin: 0 0 8px; font-weight: 900; }
       .hero h1 .hl { color: var(--honey-deep); }
-      .hero .lede { font-size: 16px; color: var(--ink-2); margin: 0 auto 16px; max-width: 36em; }
-      .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-      .hero-visual { margin: 22px auto 0; }
+      .hero-visual { margin: 14px auto 0; }
       .hero-photo { position: relative; }
-      .campus-img { width: auto; max-width: 100%; max-height: clamp(180px, calc(100vh - 490px), 46vh); margin: 0 auto; border-radius: 24px; box-shadow: var(--shadow-strong); }
+      .campus-img { width: 100%; border-radius: 24px; box-shadow: var(--shadow-strong); }
       .hero-emblem-badge {
-        position: absolute; left: 50%; bottom: -40px; transform: translateX(-50%);
-        width: 88px; height: 88px;
+        position: absolute; left: 50%; bottom: -36px; transform: translateX(-50%);
+        width: 80px; height: 80px;
       }
       .hero-emblem-badge .emblem-img {
         width: 100%; height: 100%; border-radius: 50%;
         border: 5px solid var(--surface); background: var(--surface); box-shadow: var(--shadow-strong);
       }
-      .hero-visual figcaption { margin-top: 54px; font-size: 13.5px; color: var(--ink-3); }
+      .hero-visual figcaption { margin-top: 46px; font-size: 13.5px; color: var(--ink-3); }
       .btn {
         display: inline-flex; align-items: center; gap: 8px;
         border-radius: 999px; padding: 10px 22px; font-size: 15px; font-weight: 700;
@@ -408,7 +406,6 @@
       .review-row .ra { color: var(--green); font-size: 13.5px; }
       @media (max-width: 560px) {
         .hero { padding-top: 24px; }
-        .hero .lede { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
         .hero-emblem-badge { width: 72px; height: 72px; bottom: -34px; }
         .hero-visual figcaption { margin-top: 46px; }
         .chat-form { flex-wrap: wrap; }
@@ -437,11 +434,6 @@
       <div class="wrap hero-center">
         <span class="hero-tag">《人工智能导论》大作业 · 选题六（进阶档·挑战）</span>
         <h1>珠科萌新，你好呀！<br />入学那些事，<span class="hl">问蜜蜜就知道</span></h1>
-        <p class="lede">补考、图书馆、宿舍、转专业，一问就有答案；答案出自学校规定与新生手册，没有的，蜜蜜直说不知道。</p>
-        <div class="hero-cta">
-          <a class="btn btn-solid" href="#assistant">问蜜蜜一个问题</a>
-          <a class="btn btn-ghost" href="#game">开始知识闯关</a>
-        </div>
         <figure class="hero-visual">
           <div class="hero-photo">
             <img class="campus-img" src="assets/campus-main.webp" alt="珠海科技学院图书馆与莲花池：蓝天白云下的红砖图书馆，前景是莲花池" width="1206" height="755" />
